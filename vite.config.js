@@ -21,14 +21,26 @@ function getHtmlFiles(directory) {
 export default defineConfig({
   plugins: [tailwindcss()],
   base: '/School-dashbord/',
+
   build: {
     outDir: 'docs',
     emptyOutDir: true,
+
     rolldownOptions: {
       input: [
         resolve(root, 'index.html'),
         ...getHtmlFiles(resolve(root, 'pages')),
       ],
+
+      output: {
+        assetFileNames: (asset) => {
+          if (asset.name?.endsWith('.css')) {
+            return '[name][extname]'
+          }
+
+          return 'assets/[name]-[hash][extname]'
+        },
+      },
     },
   },
 })
