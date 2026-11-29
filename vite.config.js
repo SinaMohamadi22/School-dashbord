@@ -1,7 +1,8 @@
+
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
-import { readdirSync } from 'node:fs'
+import { readdirSync, cpSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -18,8 +19,28 @@ function getHtmlFiles(directory) {
   })
 }
 
+// Copy the original folders into docs after build
+function copyOriginalFolders() {
+  return {
+    name: 'copy-original-folders',
+    closeBundle() {
+      cpSync(resolve(root, 'assets'), resolve(root, 'docs/assets'), {
+        recursive: true,
+      })
+
+      cpSync(resolve(root, 'src'), resolve(root, 'docs/src'), {
+        recursive: true,
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    copyOriginalFolders(),
+  ],
+
   base: '/School-dashbord/',
 
   build: {
@@ -31,16 +52,6 @@ export default defineConfig({
         resolve(root, 'index.html'),
         ...getHtmlFiles(resolve(root, 'pages')),
       ],
-
-      output: {
-        assetFileNames: (asset) => {
-          if (asset.name?.endsWith('.css')) {
-            return '[name][extname]'
-          }
-
-          return 'assets/[name]-[hash][extname]'
-        },
-      },
     },
   },
 })
