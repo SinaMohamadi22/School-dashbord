@@ -7,9 +7,9 @@
     "vite": "^8.3.8"
   },
   "type": "module",
-  "scripts": {
+"scripts": {
   "dev": "vite",
-  "build": "vite build",
+  "build": "vite build && node scripts/copy-static.js",
   "preview": "vite preview"
 }
 }

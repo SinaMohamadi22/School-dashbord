@@ -19,11 +19,10 @@ function getHtmlFiles(directory) {
   })
 }
 
-// Copy the original folders into docs after build
 function copyOriginalFolders() {
   return {
     name: 'copy-original-folders',
-    closeBundle() {
+    writeBundle() {
       cpSync(resolve(root, 'assets'), resolve(root, 'docs/assets'), {
         recursive: true,
       })
